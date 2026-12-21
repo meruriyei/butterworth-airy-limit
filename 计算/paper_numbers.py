@@ -20,10 +20,10 @@ claim(abs(bw[4096]["xpeak"] - abs(a1)) < 0.01, "缩放后的峰值位置趋近 |
 for n, ref in [(2, 4.32), (3, 8.15), (4, 10.83), (5, 12.78), (10, 17.77)]:
     claim(abs(100*(bw[n]["peak"]-1) - ref) < 0.006, "n=%d 的超调 %.2f%% 与手册值 %.2f%% 一致" % (n, 100*(bw[n]["peak"]-1), ref))
 sup = [bw[n]["supdist"] for n in ns if bw[n]["supdist"] is not None]
-claim(all(b < a for a, b in zip(sup, sup[1:])), "全线偏差 sup|y_n-G| 随 n 单调减")
+claim(all(b < a for a, b in zip(sup, sup[1:])), "窗口内采样偏差 max|y_n-G| 随 n 单调减")
 import math
 slope = math.log(sup[-1]/sup[-2])/math.log(2)
-claim(-0.25 < slope < -0.15, "全线偏差的局部衰减指数约 -1/5（最后一段 %.3f）" % slope)
+claim(-0.25 < slope < -0.15, "窗口内采样偏差的局部衰减指数约 -1/5（最后一段 %.3f）" % slope)
 ab = max(v["maxdiff"] for v in VAL["AB"]); dens = max(v["maxdiff"] for v in VAL["density"])
 trn = max(v["maxdiff"] for v in VAL["trunc"])
 claim(ab < 1e-12 and dens < 1e-13 and trn < 1e-11, "两种算法互校 %.1e (<1e-12)，采样密度对照 %.1e (<1e-13)，截断对照 %.1e (<1e-11)" % (ab, dens, trn))

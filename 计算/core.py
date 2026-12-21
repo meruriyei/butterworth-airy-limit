@@ -1,7 +1,7 @@
 """阶跃响应的两种独立算法与 Airy 极限波形。
 
 方法 A（频域积分）：y(t) = 1/2 + (1/pi) int_0^inf Im[H(jw) e^{jwt}] / w dw，中点法，截断到 W。
-被积函数是 w 的偶函数且在 W 处已衰减到 1e-10，中点法对它谱收敛，每个振荡周期 32 点已足够（validate 里与 256 点对照）。
+被积函数是 w 的偶函数且在 W 处已衰减到 1e-10，中点法的精度靠 validate 里的对照检验，每个振荡周期 32 点已足够（validate 里与 256 点对照）。
 方法 B（留数和，mpmath 高精度）：只用于单极点的 Butterworth 滤波器，y(t) = 1 + sum_k e^{p_k t} / (p_k B'(p_k))。
 """
 import numpy as np, mpmath as mp

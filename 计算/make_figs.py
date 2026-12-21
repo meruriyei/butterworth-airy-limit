@@ -27,15 +27,15 @@ for ax in axs:
     ax.plot(x, G, color="#b4b4b4", lw=3.0, zorder=0, solid_capstyle="round", label=r"$G(x)$")
     ax.set_xlabel(r"$x=(t-D_n)/\lambda_n$")
 axs[0].set_xlim(-4, 12); axs[0].set_ylim(-0.05, 1.33); axs[0].set_ylabel(r"$y_n(t)$")
-axs[0].set_title("(a) step responses in scaled time", fontsize=8.5, loc="left")
+axs[0].set_title("(a)", fontsize=8.5, loc="left")
 axs[0].legend(frameon=False, loc="lower right", handlelength=3.2, borderaxespad=0.3, ncol=2, columnspacing=1.2)
 axs[1].set_xlim(1.2, 4.6); axs[1].set_ylim(1.0, 1.3)
 axs[1].axhline(Minf, color=MUTED, lw=0.7, ls=(0, (2, 2))); axs[1].axvline(a1, color=MUTED, lw=0.7, ls=(0, (2, 2)))
 axs[1].annotate(r"$M_\infty\approx1.2744$", (4.55, Minf), xytext=(0, 3), textcoords="offset points", ha="right", color=MUTED)
 axs[1].annotate(r"$|a_1|$", (a1, 1.0), xytext=(3, 3), textcoords="offset points", color=MUTED)
-axs[1].set_title("(b) near the peak", fontsize=8.5, loc="left")
+axs[1].set_title("(b)", fontsize=8.5, loc="left")
 fig.tight_layout(w_pad=1.6)
-fig.savefig(OUT + "fig_front.pdf"); plt.close(fig)
+fig.savefig(OUT + "Fig1.pdf"); plt.close(fig)
 
 # ---------------------------------------------------------------- 图 2：超调随阶数（a）与二阶节级联的三分法（b）
 bw = json.load(open(R+"butterworth.json")); cas = json.load(open(R+"cascade.json"))
@@ -50,7 +50,7 @@ ax.annotate(r"limit $%.3f\%%$" % (100*(Minf-1)), (2, 100*(Minf-1)), xytext=(0, 3
 ax.annotate(r"Gibbs value $8.95\%$", (4096, 8.949), xytext=(0, 3), textcoords="offset points", ha="right", color=MUTED)
 ax.annotate(r"conjectured asymptote (4)", (30, 100*(Minf-1-cB*30**(-2/3))), xytext=(6, -12), textcoords="offset points", color=MUTED)
 ax.set_xlim(1.6, 6000); ax.set_ylim(0, 31); ax.set_xlabel(r"order $n$"); ax.set_ylabel(r"overshoot (%)")
-ax.set_title("(a) Butterworth filter of order $n$", fontsize=8.5, loc="left"); ax.grid(True, which="major", axis="y")
+ax.set_title("(a)", fontsize=8.5, loc="left"); ax.grid(True, which="major", axis="y")
 ax = axs[1]
 series = [("z068", r"$\zeta=0.68$"), ("bw2", r"$\zeta=1/\sqrt{2}$"), ("z072", r"$\zeta=0.72$"), ("z080", r"$\zeta=0.80$")]
 for k, (key, lab) in enumerate(series):
@@ -59,10 +59,10 @@ for k, (key, lab) in enumerate(series):
 ax.axhline(100*(Minf-1), color=INK, lw=0.7)
 ax.annotate(r"$%.3f\%%$ ($\zeta=1/\sqrt{2}$)" % (100*(Minf-1)), (4096, 100*(Minf-1)), xytext=(0, 3), textcoords="offset points", ha="right", color=INK)
 ax.set_xlim(3.4, 6000); ax.set_ylim(0, 45); ax.set_xlabel(r"number of stages $m$")
-ax.set_title(r"(b) cascade of $m$ stages $1/(s^2+2\zeta s+1)$", fontsize=8.5, loc="left"); ax.grid(True, which="major", axis="y")
+ax.set_title("(b)", fontsize=8.5, loc="left"); ax.grid(True, which="major", axis="y")
 # 四条线末端分得开，直接标注，不用图例
 for (xy, off, ha), (key, lab) in zip([((128, 40.5), (6, -3), "left"), ((700, 22.1), (0, -14), "left"), ((900, 10.3), (0, 6), "left"), ((16, 1.7), (0, 5), "left")], series):
     ax.annotate(lab, xy, xytext=off, textcoords="offset points", ha=ha, color=INK)
 fig.tight_layout(w_pad=1.8)
-fig.savefig(OUT + "fig_overshoot.pdf"); plt.close(fig)
+fig.savefig(OUT + "Fig2.pdf"); plt.close(fig)
 print("figs written")
